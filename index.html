@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Balance Sheet</title>
+    <!-- Link to custom stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Load Chart.js for KPI bar chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="brand-header">
+      <!-- Brand logo -->
+      <img src="finopa-logo.png" alt="FINOPA" class="brand-logo" />
+      <div class="title-block">
+        <h1>Interactive Balance Sheet &amp; KPI Dashboard</h1>
+        <p>
+          View your company’s balance sheet alongside key performance indicators from both P&amp;L and balance sheet data. Click on a KPI to explore details, or drill down into the categories below.
+        </p>
+      </div>
+    </header>
+    <main>
+      <!-- KPI dashboard section -->
+      <section id="kpi-dashboard">
+        <h2>KPI Dashboard</h2>
+        <!-- Filter controls for site and year selection -->
+        <div class="filters">
+          <label for="site-select">Site:</label>
+          <select id="site-select"></select>
+          <label for="year-select">Year:</label>
+          <select id="year-select"></select>
+        </div>
+        <table id="kpi-table" class="kpi-table">
+          <thead>
+            <tr>
+              <th>KPI</th>
+              <th>Total (£)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <!-- Bar chart for KPIs -->
+        <div class="kpi-chart-container">
+          <canvas id="kpiChart"></canvas>
+        </div>
+        <!-- Pie chart for balance sheet composition -->
+        <div class="kpi-chart-container">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <!-- Gauge chart for net profit margin -->
+        <div class="kpi-chart-container">
+          <canvas id="gaugeChart"></canvas>
+        </div>
+        <!-- KPI details will render here when a KPI row is clicked -->
+        <div id="kpi-details"></div>
+      </section>
+      <h2>Balance Sheet</h2>
+      <table id="bsTable" class="data-table">
+        <thead>
+          <tr>
+            <th>Category / Subcategory</th>
+            <th>Amount (£)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <!-- Details panel for invoices and ledger entries -->
+      <section class="level" id="details-panel" hidden>
+        <h2 id="details-header">Details</h2>
+        <button class="back-button" id="hide-details">← Hide Details</button>
+        <div class="two-column">
+          <div>
+            <h3>Invoices</h3>
+            <table id="invoiceTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Invoice No</th>
+                  <th>Customer/Vendor</th>
+                  <th>Description</th>
+                  <th>Amount (£)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Ledger Entries</h3>
+            <table id="ledgerTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Description</th>
+                  <th>Amount (£)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Note: The figures and invoice details shown here are purely
+        illustrative. They do not reflect real business data.
+      </p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+/* Base styles for the interactive Balance Sheet sample */
+
+/* Brand colours and design variables for FINOPA theme */
+:root {
+  --brand-navy: #0E2235;
+  --brand-mint: #7AD7C0;
+  --brand-ivory: #F3F6F7;
+  --ink: #1E293B;
+  --bg: #F7F8FA;
+  --row-alt: #F2F4F6;
+  --row-hover: #EDF9F5;
+  --negative: #B64E4E;
+  --positive: #1F7A5C;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Brand header styling */
+.brand-header {
+  background: var(--brand-navy);
+  color: var(--brand-ivory);
+  padding: 28px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+}
+
+.title-block h1 {
+  margin: 0 0 6px 0;
+  color: var(--brand-ivory);
+}
+
+.title-block p {
+  margin: 0;
+  color: rgba(243, 246, 247, 0.85);
+}
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--brand-navy);
+}
+
+.level {
+  margin-bottom: 2rem;
+}
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.data-table thead th {
+  background: var(--brand-navy);
+  color: var(--brand-ivory);
+  text-align: left;
+  padding: 14px 16px;
+  font-weight: 700;
+}
+
+.data-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+/* Zebra stripes for improved readability */
+.data-table tbody tr:nth-child(odd) {
+  background-color: var(--row-alt);
+}
+
+/* Hover effect on rows */
+.data-table tbody tr:hover {
+  background-color: var(--row-hover);
+  cursor: pointer;
+}
+
+/* Indent for subcategory names */
+.data-table tbody tr.subcategory td:first-child {
+  padding-left: 2rem;
+  font-style: italic;
+}
+
+/* Two-column layout for invoices and ledger entries */
+.two-column {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.two-column > div {
+  flex: 1 1 300px;
+}
+
+/* Back buttons */
+.back-button {
+  background-color: var(--brand-mint);
+  color: var(--brand-navy);
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.back-button:hover {
+  filter: brightness(0.95);
+}
+
+footer {
+  background-color: #faf7f0;
+  color: #666;
+  text-align: center;
+  padding: 1rem;
+  border-top: 2px solid #e7e0d8;
+}
+
+/* KPI table styles */
+.kpi-table {
+  width: 90%;
+  max-width: 1120px;
+  margin: 24px auto;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.kpi-table th {
+  background: var(--brand-navy);
+  color: var(--brand-ivory);
+  text-align: left;
+  padding: 14px 16px;
+}
+
+.kpi-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.kpi-table tr:nth-child(odd) {
+  background-color: var(--row-alt);
+}
+
+.kpi-table tr:hover {
+  background-color: var(--row-hover);
+  cursor: pointer;
+}
+
+/* KPI chart container */
+.kpi-chart-container {
+  max-width: 600px;
+  margin: 20px auto;
+  height: 300px;
+}
+
+/* Filters for site and year selection */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filters label {
+  font-weight: bold;
+  color: var(--brand-navy);
+}
+
+.filters select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccd2d6;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+/* KPI value colours */
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
